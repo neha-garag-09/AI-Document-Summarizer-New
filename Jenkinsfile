@@ -43,21 +43,20 @@ pipeline {
 
         }
 
+	stage('Run Tests') {
 
-        stage('Run Tests') {
+    steps {
 
-            steps {
+        sh '''
+            . .jenkins-venv/bin/activate
 
-                sh '''
-                    . .jenkins-venv/bin/activate
+            PYTHONPATH="$WORKSPACE" python -m pytest -v
+        '''
 
-                    pytest -v
-                '''
+    }
 
-            }
-
-        }
-
+}
+     
 
         stage('Build Docker Image') {
 
