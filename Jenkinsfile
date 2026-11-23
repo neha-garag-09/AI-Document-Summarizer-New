@@ -23,25 +23,7 @@ pipeline {
         }
 
 
-        stage('Install Python Dependencies') {
-
-            steps {
-
-                sh '''
-                    python3 -m venv .jenkins-venv
-
-                    . .jenkins-venv/bin/activate
-
-                    pip install --upgrade pip
-
-                    pip install torch --index-url https://download.pytorch.org/whl/cpu
-
-                    pip install -r requirements.txt
-                '''
-
-            }
-
-        }
+        
 
 	stage('Run Tests') {
 
