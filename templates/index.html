@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Document Summarizer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ✨ DocuMind AI
+        </div>
+
+        <button id="themeToggle" class="theme-button">
+            🌙
+        </button>
+
+    </nav>
+
+
+    <main class="container">
+
+        <section class="hero">
+
+            <span class="badge">
+                AI POWERED DOCUMENT INTELLIGENCE
+            </span>
+
+            <h1>
+                Understand Documents
+                <span>Faster with AI</span>
+            </h1>
+
+            <p>
+                Upload your documents and let artificial intelligence
+                transform lengthy content into clear, meaningful summaries.
+            </p>
+
+        </section>
+
+
+        <section class="workspace">
+
+            <div class="upload-card">
+
+                <h2>Upload Your Document</h2>
+
+                <p class="subtitle">
+                    Select a PDF or TXT document to summarize.
+                </p>
+
+
+                <div class="drop-zone" id="dropZone">
+
+                    <div class="upload-icon">
+                        📄
+                    </div>
+
+                    <h3>Drag and drop your file here</h3>
+
+                    <p>or browse files from your computer</p>
+
+                    <input type="file"
+                           id="fileInput"
+                           accept=".pdf,.txt"
+                           hidden>
+
+                    <button class="browse-button"
+                            id="browseButton">
+                        Browse Files
+                    </button>
+
+                    <small>Supported: PDF, TXT | Maximum: 10 MB</small>
+
+                </div>
+
+
+                <div id="fileDetails" class="file-details hidden">
+
+                    <span id="fileName"></span>
+
+                    <button id="removeFile">
+                        ✕
+                    </button>
+
+                </div>
+
+
+                <div class="settings">
+
+                    <label for="summaryMode">
+                        Summary Length
+                    </label>
+
+                    <select id="summaryMode">
+
+                        <option value="short">
+                            Short Summary
+                        </option>
+
+                        <option value="medium" selected>
+                            Medium Summary
+                        </option>
+
+                        <option value="detailed">
+                            Detailed Summary
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button id="summarizeButton"
+                        class="summarize-button">
+
+                    ✨ Generate Summary
+
+                </button>
+
+
+                <div id="loader" class="loader hidden">
+
+                    <div class="spinner"></div>
+
+                    <p>AI is analyzing your document...</p>
+
+                    <small>This may take a few minutes for large files.</small>
+
+                </div>
+
+
+                <div id="errorMessage" class="error hidden"></div>
+
+            </div>
+
+
+            <div id="resultCard" class="result-card hidden">
+
+                <div class="result-heading">
+
+                    <div>
+                        <span class="result-label">
+                            AI GENERATED RESULT
+                        </span>
+
+                        <h2>Your Document Summary</h2>
+                    </div>
+
+                    <span class="success-badge">
+                        ✓ Completed
+                    </span>
+
+                </div>
+
+
+                <div class="stats">
+
+                    <div class="stat-box">
+
+                        <span>Original Words</span>
+
+                        <strong id="originalWords">0</strong>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <span>Summary Words</span>
+
+                        <strong id="summaryWords">0</strong>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <span>Content Reduced</span>
+
+                        <strong id="reduction">0%</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div id="summaryText" class="summary-text"></div>
+
+
+                <div class="result-actions">
+
+                    <button id="copyButton">
+                        📋 Copy Summary
+                    </button>
+
+                    <button id="downloadButton">
+                        ⬇ Download Summary
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="features">
+
+            <div class="feature-card">
+                <div>⚡</div>
+                <h3>Fast Processing</h3>
+                <p>Generate meaningful summaries using AI.</p>
+            </div>
+
+            <div class="feature-card">
+                <div>🔒</div>
+                <h3>Simple Upload</h3>
+                <p>Upload PDF and TXT documents easily.</p>
+            </div>
+
+            <div class="feature-card">
+                <div>🎯</div>
+                <h3>Flexible Summaries</h3>
+                <p>Choose short, medium or detailed results.</p>
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            <p>
+                © 2026 DocuMind AI | Built with Flask, Python and AI
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

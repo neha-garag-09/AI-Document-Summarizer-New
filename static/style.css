@@ -1,0 +1,400 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f6ff;
+    color: #20243a;
+    min-height: 100vh;
+    transition: 0.3s;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 700;
+    color: #6755e8;
+}
+
+.theme-button {
+    border: none;
+    background: #f0efff;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 10px 40px;
+}
+
+.badge {
+    display: inline-block;
+    background: #e9e5ff;
+    color: #6755e8;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 43px;
+    margin: 20px 0;
+    line-height: 1.3;
+}
+
+.hero h1 span {
+    display: block;
+    color: #6755e8;
+}
+
+.hero p {
+    color: #777b90;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.workspace {
+    max-width: 850px;
+    margin: auto;
+}
+
+.upload-card,
+.result-card {
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 10px 40px rgba(60,50,130,0.08);
+    margin-bottom: 25px;
+}
+
+.upload-card h2 {
+    font-size: 23px;
+}
+
+.subtitle {
+    color: #85889a;
+    margin-top: 8px;
+    margin-bottom: 25px;
+}
+
+.drop-zone {
+    border: 2px dashed #bcb3ff;
+    background: #faf9ff;
+    border-radius: 16px;
+    text-align: center;
+    padding: 40px 15px;
+    transition: 0.3s;
+}
+
+.drop-zone.dragover {
+    background: #eeebff;
+    border-color: #6755e8;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.drop-zone h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.drop-zone p {
+    color: #85889a;
+    font-size: 13px;
+}
+
+.browse-button {
+    background: #6755e8;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 9px;
+    margin: 20px 0;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.drop-zone small {
+    display: block;
+    color: #999;
+}
+
+.file-details {
+    display: flex;
+    justify-content: space-between;
+    background: #f0efff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.file-details button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.settings {
+    margin-top: 25px;
+}
+
+.settings label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.settings select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+}
+
+.summarize-button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #6755e8, #9b65ef);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.summarize-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(103,85,232,0.3);
+}
+
+.summarize-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.loader {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e6e2ff;
+    border-top: 4px solid #6755e8;
+    border-radius: 50%;
+    margin: auto auto 12px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.error {
+    background: #ffe8e8;
+    color: #c0392b;
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.result-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.result-label {
+    font-size: 11px;
+    color: #6755e8;
+    font-weight: 700;
+}
+
+.success-badge {
+    color: #18865b;
+    background: #e4f8ee;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.stat-box {
+    background: #f6f5ff;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.stat-box span {
+    display: block;
+    color: #777b90;
+    font-size: 12px;
+}
+
+.stat-box strong {
+    display: block;
+    font-size: 22px;
+    color: #6755e8;
+    margin-top: 7px;
+}
+
+.summary-text {
+    white-space: pre-wrap;
+    line-height: 1.9;
+    color: #44475b;
+    padding: 20px;
+    background: #fafaff;
+    border-radius: 12px;
+}
+
+.result-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.result-actions button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #6755e8;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 50px 0;
+}
+
+.feature-card {
+    text-align: center;
+    background: white;
+    padding: 25px 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.feature-card div {
+    font-size: 30px;
+}
+
+.feature-card h3 {
+    margin: 12px 0;
+}
+
+.feature-card p {
+    color: #85889a;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+    font-size: 13px;
+}
+
+/* Dark mode */
+
+body.dark {
+    background: #151525;
+    color: #f4f4ff;
+}
+
+body.dark .navbar,
+body.dark .upload-card,
+body.dark .result-card,
+body.dark .feature-card {
+    background: #222238;
+}
+
+body.dark .drop-zone,
+body.dark .summary-text,
+body.dark .stat-box {
+    background: #30304a;
+}
+
+body.dark .subtitle,
+body.dark .hero p,
+body.dark .summary-text {
+    color: #d0d0e0;
+}
+
+body.dark .settings select {
+    background: #30304a;
+    color: white;
+    border-color: #555;
+}
+
+@media(max-width: 650px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .upload-card,
+    .result-card {
+        padding: 22px;
+    }
+
+    .stats,
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+}
