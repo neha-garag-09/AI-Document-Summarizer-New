@@ -9,10 +9,12 @@ pipeline {
     environment {
         IMAGE_NAME = "ai-document-summarizer"
         DOCKERHUB_REPO = "nehadocker67/ai-document-summarizer"
+        AWS_HOST = "13.233.90.109"
     }
 
     stages {
 
+        // STAGE 1: Checkout code from GitHub
         stage('Checkout Code') {
             steps {
                 checkout scm
@@ -20,6 +22,28 @@ pipeline {
             }
         }
 
+        // STAGE 2: Test SSH connection to AWS
+        stage('Test AWS SSH Connection') {
+            steps {
+                withCredentials([
+                    sshUserPrivateKey(
+                        credentialsId: 'awsec2ssh',
+                        keyFileVariable: 'SSH_KEY',
+                        usernameVariable: 'SSH_USER'
+                    )
+                ]) {
+                    sh '''
+                        ssh -i "$SSH_KEY" \
+                            -o BatchMode=yes \
+                            -o StrictHostKeyChecking=yes \
+                            "$SSH_USER@$AWS_HOST" \
+                            "whoami && docker --version && docker ps"
+                    '''
+                }
+            }
+        }
+
+        // STAGE 3: Run Python tests
         stage('Run Python 3.12 Tests') {
             steps {
                 sh '''
@@ -55,6 +79,7 @@ pipeline {
             }
         }
 
+        // STAGE 4: Build Docker image
         stage('Build Docker Image') {
             steps {
                 sh '''
@@ -65,6 +90,7 @@ pipeline {
             }
         }
 
+        // STAGE 5: Push image to Docker Hub
         stage('Push Image to Docker Hub') {
             steps {
                 withCredentials([
@@ -107,7 +133,7 @@ pipeline {
         }
 
         success {
-            echo 'SUCCESS: GitHub checkout, Python tests, Docker build and Docker Hub push completed!'
+            echo 'SUCCESS: GitHub checkout, AWS SSH test, Python tests, Docker build and Docker Hub push completed!'
         }
 
         failure {
