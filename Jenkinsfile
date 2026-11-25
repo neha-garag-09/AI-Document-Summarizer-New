@@ -3,6 +3,7 @@ pipeline {
 
     options {
         timestamps()
+        skipDefaultCheckout(true)
     }
 
     environment {
@@ -14,7 +15,7 @@ pipeline {
         stage('Checkout Code') {
             steps {
                 checkout scm
-                echo 'GitHub source code downloaded successfully.'
+                echo 'GitHub checkout successful!'
             }
         }
 
@@ -72,11 +73,11 @@ pipeline {
         }
 
         success {
-            echo 'SUCCESS: Tests passed and Docker image built!'
+            echo 'SUCCESS: GitHub checkout, Python tests and Docker image build completed!'
         }
 
         failure {
-            echo 'FAILED: Check the Jenkins console output.'
+            echo 'FAILED: Check Jenkins Console Output.'
         }
     }
 }
