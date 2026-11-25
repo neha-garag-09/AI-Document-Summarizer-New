@@ -1,0 +1,506 @@
+{% extends "base.html" %}
+
+{% block title %}About Project | DocuMind AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-page {
+        display: flex;
+        flex-direction: column;
+        gap: 45px;
+        padding-bottom: 40px;
+    }
+
+    /* Hero Section */
+    .about-hero {
+        padding: 45px;
+        border-radius: 18px;
+        background: linear-gradient(120deg, #24204f, #343078, #254c83);
+        color: white;
+    }
+
+    .about-hero .eyebrow {
+        color: #b9c8ff;
+        letter-spacing: 2px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .about-hero h1 {
+        font-size: 34px;
+        margin: 20px 0;
+    }
+
+    .about-hero p {
+        max-width: 800px;
+        line-height: 2;
+        color: #e0e5ff;
+        font-size: 15px;
+    }
+
+    /* Main Content Cards */
+    .about-card {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 38px;
+        border-radius: 18px;
+        background: #171b2e;
+        border: 1px solid #303650;
+        margin-bottom: 5px;
+    }
+
+    .about-card h2 {
+        font-size: 22px;
+        margin-bottom: 22px;
+        line-height: 1.5;
+        color: #ffffff;
+    }
+
+    .section-description {
+        color: #9da8c5;
+        margin-bottom: 30px;
+        line-height: 1.9;
+        font-size: 14px;
+    }
+
+    /* Introduction */
+    .about-text {
+        color: #c4cbe0;
+        line-height: 2.2;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .about-text:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Objective Cards */
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin-top: 25px;
+    }
+
+    .about-item {
+        padding: 28px;
+        border-radius: 14px;
+        background: #20263c;
+        border: 1px solid #343d5b;
+        transition: transform 0.2s ease;
+    }
+
+    .about-item:hover {
+        transform: translateY(-4px);
+    }
+
+    .about-icon {
+        font-size: 30px;
+        margin-bottom: 18px;
+    }
+
+    .about-item h3 {
+        font-size: 17px;
+        margin-bottom: 14px;
+        color: #ffffff;
+    }
+
+    .about-item p {
+        color: #aeb9d3;
+        line-height: 2;
+        font-size: 13px;
+    }
+
+    /* Technology Stack */
+    .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 28px;
+    }
+
+    .tech-tag {
+        padding: 13px 21px;
+        border-radius: 9px;
+        background: #252d49;
+        border: 1px solid #414d75;
+        color: #d7e1ff;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* Architecture */
+    .architecture-list {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        margin-top: 28px;
+    }
+
+    .architecture-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 22px;
+        padding: 26px;
+        background: #20263c;
+        border-radius: 13px;
+        border: 1px solid #343d5b;
+    }
+
+    .architecture-number {
+        min-width: 42px;
+        height: 42px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        background: #4641a5;
+        color: white;
+        font-weight: bold;
+    }
+
+    .architecture-item h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+        color: #ffffff;
+    }
+
+    .architecture-item p {
+        color: #aeb9d3;
+        line-height: 2;
+        font-size: 13px;
+    }
+
+    /* Features */
+    .feature-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 0;
+        margin-top: 28px;
+    }
+
+    .feature-list li {
+        padding: 20px;
+        border-radius: 10px;
+        background: #20263c;
+        color: #d2daed;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .feature-list li::before {
+        content: "✓";
+        color: #55d69e;
+        font-weight: bold;
+        margin-right: 12px;
+    }
+
+    /* Project Outcome */
+    .outcome-card {
+        padding: 40px;
+        border-radius: 18px;
+        background: linear-gradient(120deg, #203d50, #25345d);
+        border: 1px solid #405779;
+    }
+
+    .outcome-card h2 {
+        color: #ffffff;
+        margin-bottom: 22px;
+    }
+
+    .outcome-card p {
+        color: #d0dced;
+        line-height: 2.2;
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .about-page {
+            gap: 28px;
+        }
+
+        .about-grid,
+        .feature-list {
+            grid-template-columns: 1fr;
+        }
+
+        .about-hero,
+        .about-card,
+        .outcome-card {
+            padding: 23px;
+        }
+
+        .about-hero h1 {
+            font-size: 26px;
+        }
+
+        .architecture-item {
+            gap: 14px;
+            padding: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="about-page">
+
+    <!-- HERO SECTION -->
+    <section class="about-hero">
+
+        <span class="eyebrow">PROJECT OVERVIEW</span>
+
+        <h1>About DocuMind AI</h1>
+
+        <p>
+            An intelligent document summarization application that combines
+            Artificial Intelligence and DevOps technologies to make
+            document understanding faster, easier and more efficient.
+        </p>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="about-card">
+
+        <h2>📌 Project Introduction</h2>
+
+        <p class="about-text">
+            DocuMind AI is an AI-powered web application developed to
+            simplify the process of reading and understanding lengthy
+            documents. Users can upload PDF and text files and generate
+            meaningful summaries using an artificial intelligence model.
+        </p>
+
+        <p class="about-text">
+            Along with AI-based summarization, this project demonstrates
+            modern DevOps practices such as source code management,
+            continuous integration, automated testing, Docker
+            containerization and cloud deployment.
+        </p>
+
+    </section>
+
+
+    <!-- OBJECTIVES -->
+    <section class="about-card">
+
+        <h2>🎯 Project Objectives</h2>
+
+        <p class="section-description">
+            The major goals and purposes of developing this application.
+        </p>
+
+        <div class="about-grid">
+
+            <div class="about-item">
+                <div class="about-icon">🤖</div>
+                <h3>AI-Based Summarization</h3>
+                <p>
+                    Generate meaningful and readable summaries from
+                    lengthy PDF and text documents.
+                </p>
+            </div>
+
+            <div class="about-item">
+                <div class="about-icon">🔄</div>
+                <h3>CI/CD Automation</h3>
+                <p>
+                    Automate code integration, application testing
+                    and deployment using Jenkins.
+                </p>
+            </div>
+
+            <div class="about-item">
+                <div class="about-icon">🐳</div>
+                <h3>Docker Containerization</h3>
+                <p>
+                    Package the application and its dependencies
+                    into a portable Docker container.
+                </p>
+            </div>
+
+            <div class="about-item">
+                <div class="about-icon">☁️</div>
+                <h3>Cloud Deployment</h3>
+                <p>
+                    Deploy and host the application on an AWS EC2
+                    cloud server.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TECHNOLOGIES -->
+    <section class="about-card">
+
+        <h2>💻 Technology Stack</h2>
+
+        <p class="section-description">
+            Technologies and tools used to develop, test and deploy
+            the AI Document Summarizer.
+        </p>
+
+        <div class="tech-stack">
+
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Flask</span>
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">PyMuPDF</span>
+            <span class="tech-tag">Transformers</span>
+            <span class="tech-tag">PyTorch</span>
+            <span class="tech-tag">Git</span>
+            <span class="tech-tag">GitHub</span>
+            <span class="tech-tag">Jenkins</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Docker Hub</span>
+            <span class="tech-tag">AWS EC2</span>
+            <span class="tech-tag">Ubuntu Linux</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ARCHITECTURE -->
+    <section class="about-card">
+
+        <h2>⚙️ Project Architecture</h2>
+
+        <p class="section-description">
+            The following stages explain how the DevOps workflow
+            connects the different tools.
+        </p>
+
+        <div class="architecture-list">
+
+            <div class="architecture-item">
+                <span class="architecture-number">01</span>
+                <div>
+                    <h3>GitHub – Source Code Management</h3>
+                    <p>
+                        Stores the application source code and tracks
+                        changes made during development.
+                    </p>
+                </div>
+            </div>
+
+            <div class="architecture-item">
+                <span class="architecture-number">02</span>
+                <div>
+                    <h3>Jenkins – Continuous Integration</h3>
+                    <p>
+                        Retrieves the latest source code and executes
+                        automated tests through a CI/CD pipeline.
+                    </p>
+                </div>
+            </div>
+
+            <div class="architecture-item">
+                <span class="architecture-number">03</span>
+                <div>
+                    <h3>Docker – Containerization</h3>
+                    <p>
+                        Builds a Docker image containing the application
+                        and all required dependencies.
+                    </p>
+                </div>
+            </div>
+
+            <div class="architecture-item">
+                <span class="architecture-number">04</span>
+                <div>
+                    <h3>Docker Hub – Image Registry</h3>
+                    <p>
+                        Stores the Docker image so it can be retrieved
+                        for deployment.
+                    </p>
+                </div>
+            </div>
+
+            <div class="architecture-item">
+                <span class="architecture-number">05</span>
+                <div>
+                    <h3>AWS EC2 – Cloud Deployment</h3>
+                    <p>
+                        Hosts and runs the Docker container, making
+                        the application accessible to users online.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="about-card">
+
+        <h2>✨ Key Features</h2>
+
+        <p class="section-description">
+            Important functionalities provided by the application.
+        </p>
+
+        <ul class="feature-list">
+
+            <li>Upload PDF and TXT documents.</li>
+
+            <li>Extract text from uploaded documents.</li>
+
+            <li>Generate AI-based document summaries.</li>
+
+            <li>Choose different summary lengths.</li>
+
+            <li>Copy and download generated summaries.</li>
+
+            <li>Automated application testing using Jenkins.</li>
+
+            <li>Docker-based application deployment.</li>
+
+            <li>Cloud hosting using AWS EC2.</li>
+
+        </ul>
+
+    </section>
+
+
+    <!-- PROJECT OUTCOME -->
+    <section class="outcome-card">
+
+        <h2>🚀 Project Outcome</h2>
+
+        <p>
+            This project demonstrates the practical combination of
+            Artificial Intelligence and DevOps. It provides experience
+            in developing a Python-based web application, integrating
+            a pretrained AI model, automating software testing,
+            containerizing applications and deploying them on cloud
+            infrastructure.
+        </p>
+
+        <p>
+            The project helps demonstrate how modern software
+            development and deployment tools work together to deliver
+            a reliable and accessible application.
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

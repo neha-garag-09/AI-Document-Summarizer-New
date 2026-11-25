@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+
+{% block title %}GitHub Integration | DocuMind AI{% endblock %}
+
+{% block page_heading %}GitHub Integration{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">GitHub Repository</h1>
+
+<p class="page-description">
+    Explore how GitHub manages the source code of the AI Document
+    Summarizer and connects with the Jenkins CI/CD pipeline.
+</p>
+
+<!-- Repository Details -->
+
+<div class="panel">
+
+    <h2>⌘ Repository Information</h2>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Repository Name</h3>
+            <div class="card-value" style="font-size:19px;">
+                AI Document Summarizer
+            </div>
+            <p class="card-description">Project repository</p>
+        </div>
+
+        <div class="card">
+            <h3>GitHub Account</h3>
+            <div class="card-value" style="font-size:19px;">
+                neha-garag-09
+            </div>
+            <p class="card-description">Repository owner</p>
+        </div>
+
+        <div class="card">
+            <h3>Default Branch</h3>
+            <div class="card-value" style="font-size:19px;">
+                master
+            </div>
+            <p class="card-description">Main project branch</p>
+        </div>
+
+        <div class="card">
+            <h3>Version Control</h3>
+            <div class="card-value" style="font-size:19px;">
+                Git
+            </div>
+            <p class="card-description">Source code tracking</p>
+        </div>
+
+    </div>
+
+    <a href="https://github.com/neha-garag-09/AI-Document-Summarizer-New"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn">
+        View GitHub Repository ↗
+    </a>
+
+</div>
+
+<!-- GitHub Workflow -->
+
+<div class="panel">
+
+    <h2>🔄 GitHub Workflow</h2>
+
+    <p>
+        GitHub is used to store and manage the application source code.
+        Developers make changes locally, commit them using Git,
+        and push them to the remote repository.
+    </p>
+
+    <div class="pipeline-flow">
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">💻</div>
+            <h3>Local Code</h3>
+            <p>Modify project files</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">📝</div>
+            <h3>Git Commit</h3>
+            <p>Save changes</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">☁</div>
+            <h3>GitHub Push</h3>
+            <p>Upload changes</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">⚙</div>
+            <h3>Jenkins</h3>
+            <p>Pipeline checkout</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Repository Files -->
+
+<div class="panel">
+
+    <h2>📁 Important Project Files</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>File / Folder</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>app.py</td>
+                    <td>Flask application and backend logic</td>
+                </tr>
+
+                <tr>
+                    <td>templates/</td>
+                    <td>HTML pages of the application</td>
+                </tr>
+
+                <tr>
+                    <td>static/</td>
+                    <td>CSS and JavaScript files</td>
+                </tr>
+
+                <tr>
+                    <td>tests/</td>
+                    <td>Automated application tests</td>
+                </tr>
+
+                <tr>
+                    <td>requirements.txt</td>
+                    <td>Python dependencies</td>
+                </tr>
+
+                <tr>
+                    <td>Dockerfile</td>
+                    <td>Instructions for building Docker image</td>
+                </tr>
+
+                <tr>
+                    <td>Jenkinsfile</td>
+                    <td>CI/CD pipeline configuration</td>
+                </tr>
+
+                <tr>
+                    <td>.gitignore</td>
+                    <td>Files excluded from Git tracking</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Git Commands -->
+
+<div class="panel">
+
+    <h2>💻 Important Git Commands</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>git status</td>
+                    <td>Check modified files</td>
+                </tr>
+
+                <tr>
+                    <td>git add .</td>
+                    <td>Stage project changes</td>
+                </tr>
+
+                <tr>
+                    <td>git commit -m "message"</td>
+                    <td>Save changes locally</td>
+                </tr>
+
+                <tr>
+                    <td>git push origin master</td>
+                    <td>Push changes to master</td>
+                </tr>
+
+                <tr>
+                    <td>git pull</td>
+                    <td>Retrieve latest remote changes</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Integration Information -->
+
+<div class="panel">
+
+    <h2>🔗 Jenkins Integration</h2>
+
+    <p>
+        Jenkins retrieves the project source code from GitHub
+        during the checkout stage of the pipeline. This allows
+        the latest committed application code to be tested
+        and prepared for deployment.
+    </p>
+
+    <br>
+
+    <span class="badge badge-success">Repository URL Configured</span>
+
+    <br><br>
+
+    <a href="{{ url_for('jenkins') }}" class="btn">
+        Explore Jenkins Integration →
+    </a>
+
+</div>
+
+{% endblock %}

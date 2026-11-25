@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}Jenkins | DocuMind AI{% endblock %}
+
+{% block page_heading %}Jenkins CI/CD{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Jenkins Automation</h1>
+
+<p class="page-description">
+    Monitor the Continuous Integration and Continuous Deployment
+    process used by the AI Document Summarizer project.
+</p>
+
+<!-- Jenkins Overview -->
+
+<div class="card-grid">
+
+    <div class="card">
+        <div class="card-icon">⚙</div>
+        <h3>Automation Server</h3>
+        <div class="card-value">Jenkins</div>
+        <p class="card-description">CI/CD automation tool</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">📋</div>
+        <h3>Pipeline Job</h3>
+        <div class="card-value" style="font-size:17px;">
+            AI Summarizer
+        </div>
+        <p class="card-description">AI-Document-Summarizer-Pipeline</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🧪</div>
+        <h3>Automated Tests</h3>
+        <div class="card-value">4</div>
+        <p class="card-description">Previously passing tests</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">✅</div>
+        <h3>Last Verified Build</h3>
+        <div class="card-value">#17</div>
+        <span class="badge badge-success">Previously Successful</span>
+    </div>
+
+</div>
+
+<!-- Jenkins Information -->
+
+<div class="panel">
+
+    <h2>⚙ Jenkins Server Information</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <tbody>
+
+                <tr>
+                    <th>CI/CD Tool</th>
+                    <td>Jenkins</td>
+                </tr>
+
+                <tr>
+                    <th>Pipeline Job</th>
+                    <td>AI-Document-Summarizer-Pipeline</td>
+                </tr>
+
+                <tr>
+                    <th>Source Repository</th>
+                    <td>GitHub</td>
+                </tr>
+
+                <tr>
+                    <th>Build Tool</th>
+                    <td>Docker</td>
+                </tr>
+
+                <tr>
+                    <th>Deployment Platform</th>
+                    <td>AWS EC2</td>
+                </tr>
+
+                <tr>
+                    <th>Test Framework</th>
+                    <td>Pytest</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Pipeline Stages -->
+
+<div class="panel">
+
+    <h2>🔄 Jenkins Pipeline Stages</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Stage</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>01. Checkout Code</td>
+                    <td>Retrieve source code from GitHub</td>
+                    <td><span class="badge badge-success">Previously Passed</span></td>
+                </tr>
+
+                <tr>
+                    <td>02. Install Dependencies</td>
+                    <td>Install Python packages</td>
+                    <td><span class="badge badge-success">Previously Passed</span></td>
+                </tr>
+
+                <tr>
+                    <td>03. Run Tests</td>
+                    <td>Execute automated pytest cases</td>
+                    <td><span class="badge badge-success">Previously Passed</span></td>
+                </tr>
+
+                <tr>
+                    <td>04. Build Docker Image</td>
+                    <td>Create application Docker image</td>
+                    <td><span class="badge badge-success">Previously Passed</span></td>
+                </tr>
+
+                <tr>
+                    <td>05. Deploy to AWS EC2</td>
+                    <td>Run application container on EC2</td>
+                    <td><span class="badge badge-success">Previously Passed</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Build History -->
+
+<div class="panel">
+
+    <h2>📊 Build Information</h2>
+
+    <p>
+        The project previously completed Jenkins Build #17 successfully.
+        Four automated tests passed during that recorded execution.
+    </p>
+
+    <br>
+
+    <div class="card-grid">
+
+        <div class="card">
+            <h3>Build Number</h3>
+            <div class="card-value">#17</div>
+            <p class="card-description">Last recorded successful build</p>
+        </div>
+
+        <div class="card">
+            <h3>Tests Passed</h3>
+            <div class="card-value">4</div>
+            <p class="card-description">Previously verified</p>
+        </div>
+
+        <div class="card">
+            <h3>Build Result</h3>
+            <div class="card-value">
+                <span class="badge badge-success">SUCCESS</span>
+            </div>
+            <p class="card-description">Historical build result</p>
+        </div>
+
+    </div>
+
+    <span class="badge badge-warning">
+        Historical information — not a live Jenkins connection
+    </span>
+
+</div>
+
+<!-- Jenkins Role -->
+
+<div class="panel">
+
+    <h2>🎯 Why Jenkins is Used</h2>
+
+    <p>
+        Jenkins automates repetitive software development tasks.
+        It connects GitHub with the testing, Docker build, and
+        deployment stages. This reduces manual effort and helps
+        identify errors before deploying application changes.
+    </p>
+
+    <br>
+
+    <div class="tech-list">
+        <span class="tech-tag">Continuous Integration</span>
+        <span class="tech-tag">Automated Testing</span>
+        <span class="tech-tag">Continuous Deployment</span>
+        <span class="tech-tag">Pipeline Automation</span>
+    </div>
+
+</div>
+
+<!-- Jenkins Access -->
+
+<div class="panel">
+
+    <h2>🔗 Jenkins Dashboard</h2>
+
+    <p>
+        Access the Jenkins server to inspect pipeline executions,
+        console output, build history, and deployment logs.
+    </p>
+
+    <br>
+
+    <a href="http://13.235.135.250:8080"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn">
+        Open Jenkins Dashboard ↗
+    </a>
+
+</div>
+
+{% endblock %}

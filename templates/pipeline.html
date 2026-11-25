@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}CI/CD Pipeline | DocuMind AI{% endblock %}
+
+{% block page_heading %}CI/CD Pipeline{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Automated Deployment Pipeline</h1>
+
+<p class="page-description">
+    Understand how the AI Document Summarizer moves from source code
+    to cloud deployment through Continuous Integration and
+    Continuous Deployment.
+</p>
+
+<!-- Pipeline Architecture -->
+
+<div class="panel">
+
+    <h2>🚀 Pipeline Architecture</h2>
+
+    <p>
+        The project uses GitHub for source code management,
+        Jenkins for automation, Docker for containerization,
+        Docker Hub for image storage, and AWS EC2 for hosting
+        the application.
+    </p>
+
+    <div class="pipeline-flow">
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">⌘</div>
+            <h3>GitHub</h3>
+            <p>Source Code</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">⚙</div>
+            <h3>Jenkins</h3>
+            <p>Automation</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">▣</div>
+            <h3>Docker</h3>
+            <p>Build Image</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">📦</div>
+            <h3>Docker Hub</h3>
+            <p>Image Registry</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">☁</div>
+            <h3>AWS EC2</h3>
+            <p>Deployment</p>
+        </div>
+
+    </div>
+
+    <span class="badge badge-warning">
+        Architecture overview — live stage verification will be added later
+    </span>
+
+</div>
+
+<!-- Pipeline Stages -->
+
+<h2 class="page-title">Pipeline Stages</h2>
+
+<div class="panel">
+
+    <h2>01. Source Code Management</h2>
+
+    <p>
+        GitHub stores the application source code and project files.
+        Whenever code is updated and pushed to the repository,
+        Jenkins can retrieve the latest version.
+    </p>
+
+    <br>
+
+    <span class="tech-tag">Git</span>
+    <span class="tech-tag">GitHub Repository</span>
+
+</div>
+
+<div class="panel">
+
+    <h2>02. Continuous Integration with Jenkins</h2>
+
+    <p>
+        Jenkins automates the software integration process.
+        It checks out the source code, installs the required Python
+        dependencies, and executes automated tests using pytest.
+    </p>
+
+    <br>
+
+    <span class="tech-tag">Jenkins</span>
+    <span class="tech-tag">Python</span>
+    <span class="tech-tag">Pytest</span>
+
+</div>
+
+<div class="panel">
+
+    <h2>03. Docker Image Creation</h2>
+
+    <p>
+        After successful testing, Jenkins uses the Dockerfile
+        to build a Docker image containing the application,
+        Python dependencies, and required configuration.
+    </p>
+
+    <br>
+
+    <span class="tech-tag">Docker</span>
+    <span class="tech-tag">Dockerfile</span>
+    <span class="tech-tag">Containerization</span>
+
+</div>
+
+<div class="panel">
+
+    <h2>04. Docker Hub Image Storage</h2>
+
+    <p>
+        The generated Docker image is pushed to Docker Hub.
+        This provides a centralized location from which the
+        deployment server can retrieve the application image.
+    </p>
+
+    <br>
+
+    <span class="tech-tag">Docker Hub</span>
+    <span class="tech-tag">Image Registry</span>
+
+</div>
+
+<div class="panel">
+
+    <h2>05. Deployment on AWS EC2</h2>
+
+    <p>
+        The AWS EC2 Ubuntu server downloads the Docker image
+        and runs it as a container. The application becomes
+        accessible through the EC2 public IP address.
+    </p>
+
+    <br>
+
+    <span class="tech-tag">AWS EC2</span>
+    <span class="tech-tag">Ubuntu</span>
+    <span class="tech-tag">Cloud Deployment</span>
+
+</div>
+
+<!-- CI and CD -->
+
+<div class="card-grid">
+
+    <div class="card">
+
+        <div class="card-icon">🔄</div>
+
+        <h3>Continuous Integration</h3>
+
+        <p class="card-description">
+            Automatically retrieves source code, installs
+            dependencies, and runs tests to identify errors
+            early in development.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-icon">🚀</div>
+
+        <h3>Continuous Deployment</h3>
+
+        <p class="card-description">
+            Builds and distributes Docker images, then
+            deploys the application to the AWS cloud server.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -2,7 +2,7 @@ import re
 import fitz
 
 from flask import Flask, render_template, request, jsonify
-from transformers import pipeline
+from transformers import pipeline as hf_pipeline
 from werkzeug.exceptions import RequestEntityTooLarge
 
 
@@ -34,7 +34,7 @@ def load_model():
 
         print("Loading AI summarization model...")
 
-        summarizer = pipeline(
+        summarizer = hf_pipeline(
             "summarization",
             model=MODEL_NAME,
             device=-1
@@ -461,6 +461,43 @@ def file_too_large(error):
 
     }), 413
 
+# ==========================================
+# DEVOPS DASHBOARD ROUTES
+# ==========================================
+
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
+
+@app.route("/pipeline")
+def pipeline():
+    return render_template("pipeline.html")
+
+
+@app.route("/github")
+def github():
+    return render_template("github.html")
+
+
+@app.route("/jenkins")
+def jenkins():
+    return render_template("jenkins.html")
+
+
+@app.route("/docker")
+def docker():
+    return render_template("docker.html")
+
+
+@app.route("/aws")
+def aws():
+    return render_template("aws.html")
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
 
 # ==========================================
 # RUN APPLICATION

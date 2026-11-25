@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}DevOps Dashboard | DocuMind AI{% endblock %}
+
+{% block page_heading %}DevOps Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <h1 class="page-title">Project Overview</h1>
+    <p class="page-description">
+        Monitor your AI Document Summarizer application and understand
+        how GitHub, Jenkins, Docker, and AWS work together.
+    </p>
+</div>
+
+<!-- Project Statistics -->
+<div class="card-grid">
+
+    <div class="card">
+        <div class="card-icon">⌘</div>
+        <h3>Source Control</h3>
+        <div class="card-value">GitHub</div>
+        <span class="badge badge-success">Repository Configured</span>
+        <p class="card-description">Project source code management</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">⚙</div>
+        <h3>CI/CD Automation</h3>
+        <div class="card-value">Jenkins</div>
+        <span class="badge badge-success">Pipeline Configured</span>
+        <p class="card-description">Automated build and deployment</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">▣</div>
+        <h3>Containerization</h3>
+        <div class="card-value">Docker</div>
+        <span class="badge badge-success">Docker Configured</span>
+        <p class="card-description">Application containerization</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">☁</div>
+        <h3>Cloud Deployment</h3>
+        <div class="card-value">AWS EC2</div>
+        <span class="badge badge-success">Deployment Configured</span>
+        <p class="card-description">Cloud application hosting</p>
+    </div>
+
+</div>
+
+<!-- Pipeline Overview -->
+<div class="panel">
+
+    <h2>🚀 CI/CD Pipeline Overview</h2>
+
+    <p>
+        The application follows an automated DevOps workflow.
+        Source code is maintained in GitHub, Jenkins manages the
+        pipeline, Docker packages the application, and AWS EC2
+        hosts the deployed application.
+    </p>
+
+    <div class="pipeline-flow">
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">⌘</div>
+            <h3>GitHub</h3>
+            <p>Source Code</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">⚙</div>
+            <h3>Jenkins</h3>
+            <p>CI/CD Pipeline</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">▣</div>
+            <h3>Docker</h3>
+            <p>Container Image</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">☁</div>
+            <h3>AWS EC2</h3>
+            <p>Deployment</p>
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('pipeline') }}" class="btn">
+        Explore Pipeline →
+    </a>
+
+</div>
+
+<!-- Project Information -->
+<div class="panel">
+
+    <h2>📌 About This Project</h2>
+
+    <p>
+        AI Document Summarizer is a web application that uses
+        Natural Language Processing to generate summaries from
+        PDF and TXT documents. The project combines artificial
+        intelligence with DevOps practices to demonstrate
+        automated testing, containerization, and cloud deployment.
+    </p>
+
+    <br>
+
+    <div class="tech-list">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Flask</span>
+        <span class="tech-tag">Hugging Face Transformers</span>
+        <span class="tech-tag">Git & GitHub</span>
+        <span class="tech-tag">Jenkins</span>
+        <span class="tech-tag">Docker</span>
+        <span class="tech-tag">AWS EC2</span>
+    </div>
+
+</div>
+
+<!-- Quick Navigation -->
+<div class="panel">
+
+    <h2>🔗 Quick Navigation</h2>
+
+    <div class="tech-list">
+        <a href="{{ url_for('github') }}" class="btn">GitHub Details</a>
+        <a href="{{ url_for('jenkins') }}" class="btn">Jenkins Details</a>
+        <a href="{{ url_for('docker') }}" class="btn">Docker Details</a>
+        <a href="{{ url_for('aws') }}" class="btn">AWS Details</a>
+        <a href="{{ url_for('about') }}" class="btn">About Project</a>
+    </div>
+
+</div>
+
+{% endblock %}

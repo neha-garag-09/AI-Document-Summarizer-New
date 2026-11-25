@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+
+{% block title %}Docker | DocuMind AI{% endblock %}
+
+{% block page_heading %}Docker Integration{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Docker Containerization</h1>
+
+<p class="page-description">
+    Understand how Docker packages the AI Document Summarizer
+    application into containers for consistent deployment.
+</p>
+
+<!-- Docker Overview -->
+
+<div class="card-grid">
+
+    <div class="card">
+        <div class="card-icon">▣</div>
+        <h3>Container Platform</h3>
+        <div class="card-value">Docker</div>
+        <p class="card-description">Application containerization</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">📦</div>
+        <h3>Docker Image</h3>
+        <div class="card-value" style="font-size:17px;">
+            ai-document-summarizer
+        </div>
+        <p class="card-description">Project image name</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>Container Name</h3>
+        <div class="card-value" style="font-size:20px;">
+            ai-summarizer
+        </div>
+        <p class="card-description">Previously deployed container name</p>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🔌</div>
+        <h3>Port Mapping</h3>
+        <div class="card-value">80:5000</div>
+        <p class="card-description">Host port to application port</p>
+    </div>
+
+</div>
+
+<!-- Docker Architecture -->
+
+<div class="panel">
+
+    <h2>🐳 Docker Architecture</h2>
+
+    <p>
+        Docker packages the Flask application, Python dependencies,
+        and configuration into an image. A container is then created
+        from that image to run the application.
+    </p>
+
+    <div class="pipeline-flow">
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">📄</div>
+            <h3>Dockerfile</h3>
+            <p>Build Instructions</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">📦</div>
+            <h3>Docker Image</h3>
+            <p>Application Package</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">🐳</div>
+            <h3>Container</h3>
+            <p>Running Application</p>
+        </div>
+
+        <div class="pipeline-arrow">➜</div>
+
+        <div class="pipeline-stage">
+            <div class="stage-icon">☁</div>
+            <h3>AWS EC2</h3>
+            <p>Cloud Hosting</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Docker Configuration -->
+
+<div class="panel">
+
+    <h2>⚙ Docker Configuration</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Configuration</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Base Image</td>
+                    <td>python:3.12-slim</td>
+                </tr>
+
+                <tr>
+                    <td>Working Directory</td>
+                    <td>/app</td>
+                </tr>
+
+                <tr>
+                    <td>Application Port</td>
+                    <td>5000</td>
+                </tr>
+
+                <tr>
+                    <td>Exposed Host Port</td>
+                    <td>80</td>
+                </tr>
+
+                <tr>
+                    <td>Container Name</td>
+                    <td>ai-summarizer</td>
+                </tr>
+
+                <tr>
+                    <td>Image Name</td>
+                    <td>ai-document-summarizer:latest</td>
+                </tr>
+
+                <tr>
+                    <td>Restart Policy</td>
+                    <td>unless-stopped</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Docker Commands -->
+
+<div class="panel">
+
+    <h2>💻 Important Docker Commands</h2>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Command</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>docker build -t ai-document-summarizer .</td>
+                    <td>Build Docker image</td>
+                </tr>
+
+                <tr>
+                    <td>docker images</td>
+                    <td>List available images</td>
+                </tr>
+
+                <tr>
+                    <td>docker ps</td>
+                    <td>View running containers</td>
+                </tr>
+
+                <tr>
+                    <td>docker ps -a</td>
+                    <td>View all containers</td>
+                </tr>
+
+                <tr>
+                    <td>docker logs ai-summarizer</td>
+                    <td>View container logs</td>
+                </tr>
+
+                <tr>
+                    <td>docker stop ai-summarizer</td>
+                    <td>Stop a container</td>
+                </tr>
+
+                <tr>
+                    <td>docker start ai-summarizer</td>
+                    <td>Start a stopped container</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Docker Hub -->
+
+<div class="panel">
+
+    <h2>☁ Docker Hub Integration</h2>
+
+    <p>
+        Docker Hub is a cloud-based registry used to store and
+        distribute Docker images. Jenkins will build the application
+        image and push it to the configured Docker Hub repository.
+        AWS EC2 can then pull the image for deployment.
+    </p>
+
+    <br>
+
+    <div class="tech-list">
+        <span class="tech-tag">Docker Hub</span>
+        <span class="tech-tag">Image Registry</span>
+        <span class="tech-tag">Image Push</span>
+        <span class="tech-tag">Image Pull</span>
+    </div>
+
+    <br>
+
+    <span class="badge badge-warning">
+        Docker Hub integration status will be verified during pipeline setup
+    </span>
+
+</div>
+
+<!-- Benefits -->
+
+<div class="panel">
+
+    <h2>🎯 Benefits of Docker</h2>
+
+    <p>
+        Docker makes application deployment easier by packaging
+        the application and its dependencies together. It provides
+        consistency between development and production environments,
+        simplifies deployment, and helps applications run reliably.
+    </p>
+
+</div>
+
+{% endblock %}

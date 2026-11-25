@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AI Document Summarizer{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <div>
+                    <h2>DocuMind AI</h2>
+                    <span>DEVOPS PLATFORM</span>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="/" class="nav-link">
+                    <span>⌂</span> Home
+                </a>
+
+                <a href="{{ url_for('dashboard') }}" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="{{ url_for('pipeline') }}" class="nav-link">
+                    <span>⇄</span> Pipeline
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-heading">DEVOPS TOOLS</p>
+
+                <a href="{{ url_for('github') }}" class="nav-link">
+                    <span>◈</span> GitHub
+                </a>
+
+                <a href="{{ url_for('jenkins') }}" class="nav-link">
+                    <span>⚙</span> Jenkins
+                </a>
+
+                <a href="{{ url_for('docker') }}" class="nav-link">
+                    <span>▣</span> Docker
+                </a>
+
+                <a href="{{ url_for('aws') }}" class="nav-link">
+                    <span>☁</span> AWS Deployment
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <p class="nav-heading">INFORMATION</p>
+
+                <a href="{{ url_for('about') }}" class="nav-link">
+                    <span>ⓘ</span> About Project
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-dot"></div>
+                <span>AI Summarizer Platform</span>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="topbar-label">DEVOPS PROJECT</p>
+                    <h3>{% block page_heading %}AI Document Summarizer{% endblock %}</h3>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="platform-badge">
+                        ● Application Platform
+                    </span>
+                </div>
+            </header>
+
+            <section class="page-content">
+                {% block content %}{% endblock %}
+            </section>
+
+            <footer class="footer">
+                AI Document Summarizer | DevOps Project
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

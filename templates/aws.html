@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}AWS Deployment | DocuMind AI{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">CLOUD INFRASTRUCTURE</span>
+        <h1>AWS Deployment</h1>
+        <p>Explore how the AI Document Summarizer is deployed and hosted on AWS EC2.</p>
+    </div>
+    <span class="status-badge warning">Previously deployed — status not verified</span>
+</section>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">Cloud Provider</div>
+        <h2>AWS</h2>
+        <p>Amazon Web Services</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Operating System</div>
+        <h2>Ubuntu</h2>
+        <p>Linux EC2 instance</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Application Container</div>
+        <h2>ai-summarizer</h2>
+        <p>Docker container</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Application Port</div>
+        <h2>80</h2>
+        <p>Public HTTP access</p>
+    </div>
+
+</section>
+
+<section class="content-card">
+    <div class="section-heading">
+        <div>
+            <h2>Deployment Architecture</h2>
+            <p>Planned CI/CD deployment flow after moving Jenkins to Windows.</p>
+        </div>
+    </div>
+
+    <div class="pipeline-flow">
+
+        <div class="pipeline-step">
+            <div class="step-icon">⚙️</div>
+            <h3>Jenkins</h3>
+            <p>Windows CI/CD server</p>
+            <span class="status-badge warning">Transition planned</span>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <div class="step-icon">🐳</div>
+            <h3>Docker Hub</h3>
+            <p>Stores Docker image</p>
+            <span class="status-badge warning">Pending setup</span>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <div class="step-icon">☁️</div>
+            <h3>AWS EC2</h3>
+            <p>Ubuntu cloud server</p>
+            <span class="status-badge success">Previously used</span>
+        </div>
+
+        <div class="pipeline-arrow">→</div>
+
+        <div class="pipeline-step">
+            <div class="step-icon">🌐</div>
+            <h3>Application</h3>
+            <p>AI Document Summarizer</p>
+            <span class="status-badge success">Previously deployed</span>
+        </div>
+
+    </div>
+</section>
+
+<section class="content-card">
+    <div class="section-heading">
+        <div>
+            <h2>EC2 Instance Information</h2>
+            <p>Previously used deployment configuration.</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <tbody>
+                <tr>
+                    <td><strong>Cloud Provider</strong></td>
+                    <td>Amazon Web Services</td>
+                </tr>
+                <tr>
+                    <td><strong>Instance Operating System</strong></td>
+                    <td>Ubuntu Linux</td>
+                </tr>
+                <tr>
+                    <td><strong>Private Hostname</strong></td>
+                    <td>ip-172-31-44-163</td>
+                </tr>
+                <tr>
+                    <td><strong>Previously Used Public IP</strong></td>
+                    <td>13.235.135.250</td>
+                </tr>
+                <tr>
+                    <td><strong>Docker Image</strong></td>
+                    <td>ai-document-summarizer:latest</td>
+                </tr>
+                <tr>
+                    <td><strong>Container Name</strong></td>
+                    <td>ai-summarizer</td>
+                </tr>
+                <tr>
+                    <td><strong>Port Mapping</strong></td>
+                    <td>80:5000</td>
+                </tr>
+                <tr>
+                    <td><strong>Hugging Face Cache</strong></td>
+                    <td>hf-cache:/cache/huggingface</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="muted-text">
+        Note: The public IP and deployment details are from the previous setup.
+        Verify the current EC2 instance before treating these details as live.
+    </p>
+</section>
+
+<section class="content-card">
+    <div class="section-heading">
+        <div>
+            <h2>How AWS Deployment Works</h2>
+            <p>Steps followed to make the application available online.</p>
+        </div>
+    </div>
+
+    <div class="info-list">
+
+        <div class="info-item">
+            <span class="info-number">01</span>
+            <div>
+                <h3>Launch EC2 Instance</h3>
+                <p>Create an Ubuntu virtual server using Amazon EC2.</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <span class="info-number">02</span>
+            <div>
+                <h3>Install Docker</h3>
+                <p>Install Docker on the Ubuntu server to run the application container.</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <span class="info-number">03</span>
+            <div>
+                <h3>Deploy Docker Image</h3>
+                <p>Download the application image and create a running container.</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <span class="info-number">04</span>
+            <div>
+                <h3>Expose Application</h3>
+                <p>Map port 80 on the EC2 server to port 5000 inside the container.</p>
+            </div>
+        </div>
+
+        <div class="info-item">
+            <span class="info-number">05</span>
+            <div>
+                <h3>Access the Application</h3>
+                <p>Users can access the deployed application through the EC2 public IP.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="content-card">
+    <div class="section-heading">
+        <div>
+            <h2>Why AWS EC2?</h2>
+            <p>Benefits of hosting the application in the cloud.</p>
+        </div>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>Remote Access</h3>
+            <p>Access the application over the internet.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Scalability</h3>
+            <p>Resources can be adjusted according to application requirements.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Security</h3>
+            <p>Configure security groups and access permissions.</p>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
