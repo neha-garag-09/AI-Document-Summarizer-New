@@ -123,6 +123,38 @@ pipeline {
                 }
             }
         }
+
+        // STAGE 6: Deploy application to AWS EC2
+        stage('Deploy to AWS EC2') {
+            steps {
+                withCredentials([
+                    sshUserPrivateKey(
+                        credentialsId: 'awsdeploykey',
+                        keyFileVariable: 'SSH_KEY',
+                        usernameVariable: 'SSH_USER'
+                    )
+                ]) {
+                    sh '''
+                        set -eu
+
+                        ssh -i "$SSH_KEY" \
+                            -o BatchMode=yes \
+                            -o StrictHostKeyChecking=yes \
+                            "$SSH_USER@$AWS_HOST" \
+                            "set -eu;
+                             docker pull ${DOCKERHUB_REPO}:${BUILD_NUMBER};
+                             docker stop ai-summarizer || true;
+                             docker rm ai-summarizer || true;
+                             docker run -d \
+                                --restart unless-stopped \
+                                --name ai-summarizer \
+                                -p 80:5000 \
+                                ${DOCKERHUB_REPO}:${BUILD_NUMBER};
+                             docker ps"
+                    '''
+                }
+            }
+        }
     }
 
     post {
@@ -133,7 +165,7 @@ pipeline {
         }
 
         success {
-            echo 'SUCCESS: GitHub checkout, AWS SSH test, Python tests, Docker build and Docker Hub push completed!'
+            echo 'SUCCESS: CI/CD pipeline completed. Application deployed to AWS EC2!'
         }
 
         failure {
