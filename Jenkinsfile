@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any
 
@@ -148,6 +149,7 @@ pipeline {
                              docker run -d \
                                 --restart unless-stopped \
                                 --name ai-summarizer \
+                                --env-file /home/ubuntu/.ai-summarizer.env \
                                 -p 80:5000 \
                                 ${DOCKERHUB_REPO}:${BUILD_NUMBER};
                              docker ps"
@@ -173,3 +175,4 @@ pipeline {
         }
     }
 }
+```

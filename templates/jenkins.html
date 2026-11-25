@@ -1,7 +1,7 @@
+```html
 {% extends "base.html" %}
 
 {% block title %}Jenkins | DocuMind AI{% endblock %}
-
 {% block page_heading %}Jenkins CI/CD{% endblock %}
 
 {% block content %}
@@ -9,11 +9,9 @@
 <h1 class="page-title">Jenkins Automation</h1>
 
 <p class="page-description">
-    Monitor the Continuous Integration and Continuous Deployment
-    process used by the AI Document Summarizer project.
+    Monitor live Continuous Integration and Continuous Deployment
+    information from your Jenkins server.
 </p>
-
-<!-- Jenkins Overview -->
 
 <div class="card-grid">
 
@@ -28,78 +26,89 @@
         <div class="card-icon">📋</div>
         <h3>Pipeline Job</h3>
         <div class="card-value" style="font-size:17px;">
-            AI Summarizer
+            <span id="job-name">Loading...</span>
         </div>
-        <p class="card-description">AI-Document-Summarizer-Pipeline</p>
+        <p class="card-description">Jenkins pipeline</p>
     </div>
 
     <div class="card">
-        <div class="card-icon">🧪</div>
-        <h3>Automated Tests</h3>
-        <div class="card-value">4</div>
-        <p class="card-description">Previously passing tests</p>
+        <div class="card-icon">🔄</div>
+        <h3>Job Status</h3>
+        <div class="card-value">
+            <span id="job-status">Loading...</span>
+        </div>
+        <p class="card-description">Live Jenkins status</p>
     </div>
 
     <div class="card">
         <div class="card-icon">✅</div>
-        <h3>Last Verified Build</h3>
-        <div class="card-value">#17</div>
-        <span class="badge badge-success">Previously Successful</span>
+        <h3>Latest Build</h3>
+        <div class="card-value" id="build-number">Loading...</div>
+        <p class="card-description">Latest Jenkins execution</p>
     </div>
 
 </div>
 
-<!-- Jenkins Information -->
-
 <div class="panel">
 
-    <h2>⚙ Jenkins Server Information</h2>
+    <h2>📊 Live Build Information</h2>
 
     <div class="table-container">
 
         <table>
-
             <tbody>
 
                 <tr>
-                    <th>CI/CD Tool</th>
-                    <td>Jenkins</td>
+                    <th>Jenkins Job</th>
+                    <td id="info-job">Loading...</td>
                 </tr>
 
                 <tr>
-                    <th>Pipeline Job</th>
-                    <td>AI-Document-Summarizer-Pipeline</td>
+                    <th>Latest Build Number</th>
+                    <td id="info-build">Loading...</td>
                 </tr>
 
                 <tr>
-                    <th>Source Repository</th>
-                    <td>GitHub</td>
+                    <th>Build Result</th>
+                    <td id="info-result">Loading...</td>
                 </tr>
 
                 <tr>
-                    <th>Build Tool</th>
-                    <td>Docker</td>
+                    <th>Build Duration</th>
+                    <td id="info-duration">Loading...</td>
                 </tr>
 
                 <tr>
-                    <th>Deployment Platform</th>
-                    <td>AWS EC2</td>
+                    <th>Build Timestamp</th>
+                    <td id="info-timestamp">Loading...</td>
                 </tr>
 
                 <tr>
-                    <th>Test Framework</th>
-                    <td>Pytest</td>
+                    <th>Last Successful Build</th>
+                    <td id="info-success">Loading...</td>
+                </tr>
+
+                <tr>
+                    <th>Connection</th>
+                    <td id="connection-status">Checking...</td>
                 </tr>
 
             </tbody>
-
         </table>
 
     </div>
 
-</div>
+    <br>
 
-<!-- Pipeline Stages -->
+    <button class="btn" onclick="loadJenkinsData()">
+        Refresh Jenkins Data ↻
+    </button>
+
+    <p id="jenkins-updated" class="card-description">
+        Waiting for Jenkins data...
+    </p>
+
+</div>
 
 <div class="panel">
 
@@ -113,42 +122,39 @@
                 <tr>
                     <th>Stage</th>
                     <th>Description</th>
-                    <th>Status</th>
                 </tr>
             </thead>
 
             <tbody>
-
                 <tr>
                     <td>01. Checkout Code</td>
                     <td>Retrieve source code from GitHub</td>
-                    <td><span class="badge badge-success">Previously Passed</span></td>
                 </tr>
 
                 <tr>
-                    <td>02. Install Dependencies</td>
-                    <td>Install Python packages</td>
-                    <td><span class="badge badge-success">Previously Passed</span></td>
+                    <td>02. Test AWS SSH Connection</td>
+                    <td>Verify SSH connectivity to AWS EC2</td>
                 </tr>
 
                 <tr>
-                    <td>03. Run Tests</td>
+                    <td>03. Run Python Tests</td>
                     <td>Execute automated pytest cases</td>
-                    <td><span class="badge badge-success">Previously Passed</span></td>
                 </tr>
 
                 <tr>
                     <td>04. Build Docker Image</td>
                     <td>Create application Docker image</td>
-                    <td><span class="badge badge-success">Previously Passed</span></td>
                 </tr>
 
                 <tr>
-                    <td>05. Deploy to AWS EC2</td>
-                    <td>Run application container on EC2</td>
-                    <td><span class="badge badge-success">Previously Passed</span></td>
+                    <td>05. Push Image to Docker Hub</td>
+                    <td>Upload image to Docker Hub</td>
                 </tr>
 
+                <tr>
+                    <td>06. Deploy to AWS EC2</td>
+                    <td>Deploy application container</td>
+                </tr>
             </tbody>
 
         </table>
@@ -157,63 +163,35 @@
 
 </div>
 
-<!-- Build History -->
-
 <div class="panel">
 
-    <h2>📊 Build Information</h2>
+    <h2>🔗 Jenkins Dashboard</h2>
 
     <p>
-        The project previously completed Jenkins Build #17 successfully.
-        Four automated tests passed during that recorded execution.
+        Open Jenkins on the computer where the Jenkins server is running
+        to inspect console output, build history and pipeline logs.
     </p>
 
     <br>
 
-    <div class="card-grid">
-
-        <div class="card">
-            <h3>Build Number</h3>
-            <div class="card-value">#17</div>
-            <p class="card-description">Last recorded successful build</p>
-        </div>
-
-        <div class="card">
-            <h3>Tests Passed</h3>
-            <div class="card-value">4</div>
-            <p class="card-description">Previously verified</p>
-        </div>
-
-        <div class="card">
-            <h3>Build Result</h3>
-            <div class="card-value">
-                <span class="badge badge-success">SUCCESS</span>
-            </div>
-            <p class="card-description">Historical build result</p>
-        </div>
-
-    </div>
-
-    <span class="badge badge-warning">
-        Historical information — not a live Jenkins connection
-    </span>
+    <a href="http://localhost:8080/job/AI-Document-Summarizer-CI/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn">
+        Open Jenkins Dashboard ↗
+    </a>
 
 </div>
-
-<!-- Jenkins Role -->
 
 <div class="panel">
 
     <h2>🎯 Why Jenkins is Used</h2>
 
     <p>
-        Jenkins automates repetitive software development tasks.
-        It connects GitHub with the testing, Docker build, and
-        deployment stages. This reduces manual effort and helps
-        identify errors before deploying application changes.
+        Jenkins automates software development tasks by connecting
+        GitHub with automated testing, Docker image creation,
+        Docker Hub publishing and AWS deployment.
     </p>
-
-    <br>
 
     <div class="tech-list">
         <span class="tech-tag">Continuous Integration</span>
@@ -224,26 +202,109 @@
 
 </div>
 
-<!-- Jenkins Access -->
+<script>
 
-<div class="panel">
+function formatDuration(milliseconds) {
 
-    <h2>🔗 Jenkins Dashboard</h2>
+    if (milliseconds === undefined || milliseconds === null) {
+        return "Not available";
+    }
 
-    <p>
-        Access the Jenkins server to inspect pipeline executions,
-        console output, build history, and deployment logs.
-    </p>
+    let seconds = Math.floor(milliseconds / 1000);
 
-    <br>
+    let minutes = Math.floor(seconds / 60);
 
-    <a href="http://13.235.135.250:8080"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="btn">
-        Open Jenkins Dashboard ↗
-    </a>
+    seconds = seconds % 60;
 
-</div>
+    return minutes + " min " + seconds + " sec";
+}
+
+
+function formatTimestamp(timestamp) {
+
+    if (!timestamp) {
+        return "Not available";
+    }
+
+    return new Date(timestamp).toLocaleString();
+}
+
+
+async function loadJenkinsData() {
+
+    const connection = document.getElementById("connection-status");
+
+    connection.textContent = "Connecting...";
+
+    try {
+
+        const response = await fetch("/api/jenkins-status", {
+            cache: "no-store"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || "Jenkins API unavailable");
+        }
+
+        const build = data.last_build;
+
+        document.getElementById("job-name").textContent =
+            data.job_name || "Unknown";
+
+        document.getElementById("info-job").textContent =
+            data.job_name || "Unknown";
+
+        document.getElementById("job-status").textContent =
+            data.job_color || "Unknown";
+
+        document.getElementById("build-number").textContent =
+            build ? "#" + build.number : "No builds";
+
+        document.getElementById("info-build").textContent =
+            build ? "#" + build.number : "No builds";
+
+        document.getElementById("info-result").textContent =
+            build ? (build.result || "BUILDING") : "Not available";
+
+        document.getElementById("info-duration").textContent =
+            build ? formatDuration(build.duration) : "Not available";
+
+        document.getElementById("info-timestamp").textContent =
+            build ? formatTimestamp(build.timestamp) : "Not available";
+
+        const successful = data.last_successful_build;
+
+        document.getElementById("info-success").textContent =
+            successful ? "#" + successful.number : "Not available";
+
+        connection.textContent = "Connected successfully";
+
+        document.getElementById("jenkins-updated").textContent =
+            "Last refreshed: " + new Date().toLocaleTimeString();
+
+    }
+
+    catch (error) {
+
+        connection.textContent = "Connection failed";
+
+        document.getElementById("job-status").textContent = "Unavailable";
+
+        document.getElementById("jenkins-updated").textContent =
+            "Error: " + error.message;
+
+    }
+
+}
+
+
+loadJenkinsData();
+
+setInterval(loadJenkinsData, 30000);
+
+</script>
 
 {% endblock %}
+```

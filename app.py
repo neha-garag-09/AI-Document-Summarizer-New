@@ -1,6 +1,10 @@
 import re
 import fitz
-
+import os
+import json
+import base64
+from urllib.request import Request, urlopen
+from urllib.error import URLError, HTTPError
 from flask import Flask, render_template, request, jsonify
 from transformers import pipeline as hf_pipeline
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -498,6 +502,132 @@ def aws():
 @app.route("/about")
 def about():
     return render_template("about.html")
+
+# ==========================================
+# LIVE JENKINS API
+# ==========================================
+
+@app.route("/api/jenkins-status")
+def jenkins_status():
+
+    try:
+        jenkins_url = os.environ.get("JENKINS_URL", "").rstrip("/")
+        username = os.environ.get("JENKINS_USER", "")
+        token = os.environ.get("JENKINS_API_TOKEN", "")
+
+        if not all([jenkins_url, username, token]):
+            return jsonify({
+                "success": False,
+                "error": "Jenkins configuration is missing."
+            }), 503
+
+        job_url = (
+            f"{jenkins_url}/job/AI-Document-Summarizer-CI/api/json"
+            "?tree=name,url,color,lastBuild[number,result,timestamp,duration,url],"
+            "lastSuccessfulBuild[number,result,timestamp,duration,url]"
+        )
+
+        credentials = f"{username}:{token}".encode("utf-8")
+
+        authorization = base64.b64encode(
+            credentials
+        ).decode("ascii")
+
+        req = Request(
+            job_url,
+            headers={
+                "Authorization": f"Basic {authorization}",
+                "Accept": "application/json"
+            }
+        )
+
+        with urlopen(req, timeout=15) as response:
+            data = json.loads(response.read().decode("utf-8"))
+
+        build = data.get("lastBuild")
+
+        return jsonify({
+            "success": True,
+            "job_name": data.get("name"),
+            "job_url": data.get("url"),
+            "job_color": data.get("color"),
+            "last_build": build,
+            "last_successful_build": data.get("lastSuccessfulBuild")
+        })
+
+    except HTTPError as error:
+        app.logger.error("Jenkins API HTTP error: %s", error.code)
+
+        return jsonify({
+            "success": False,
+            "error": f"Jenkins returned HTTP {error.code}."
+        }), 502
+
+    except (URLError, TimeoutError):
+        app.logger.exception("Unable to connect to Jenkins")
+
+        return jsonify({
+            "success": False,
+            "error": "Unable to connect to Jenkins."
+        }), 502
+
+    except Exception:
+        app.logger.exception("Jenkins API request failed")
+
+        return jsonify({
+            "success": False,
+            "error": "Unable to retrieve Jenkins information."
+        }), 500
+
+
+# ==========================================
+# LIVE DOCKER HUB API
+# ==========================================
+
+@app.route("/api/dockerhub-status")
+def dockerhub_status():
+
+    try:
+        api_url = (
+            "https://hub.docker.com/v2/repositories/"
+            "nehadocker67/ai-document-summarizer/tags?page_size=100"
+        )
+
+        req = Request(
+            api_url,
+            headers={"Accept": "application/json"}
+        )
+
+        with urlopen(req, timeout=15) as response:
+            data = json.loads(response.read().decode("utf-8"))
+
+        tags = []
+
+        for item in data.get("results", []):
+
+            tags.append({
+                "name": item.get("name"),
+                "last_updated": item.get("last_updated"),
+                "size_bytes": item.get("full_size", 0),
+                "size_mib": round(
+                    item.get("full_size", 0) / (1024 * 1024), 2
+                )
+            })
+
+        return jsonify({
+            "success": True,
+            "repository": "nehadocker67/ai-document-summarizer",
+            "total_tags": data.get("count", len(tags)),
+            "tags": tags
+        })
+
+    except Exception:
+        app.logger.exception("Docker Hub API request failed")
+
+        return jsonify({
+            "success": False,
+            "error": "Unable to retrieve Docker Hub information."
+        }), 502
 
 # ==========================================
 # RUN APPLICATION
