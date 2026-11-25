@@ -8,6 +8,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = "ai-document-summarizer"
+        DOCKERHUB_REPO = "nehadocker67/ai-document-summarizer"
     }
 
     stages {
@@ -63,6 +64,39 @@ pipeline {
                 '''
             }
         }
+
+        stage('Push Image to Docker Hub') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKERHUB_USER',
+                        passwordVariable: 'DOCKERHUB_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+                        set -eu
+
+                        echo "$DOCKERHUB_TOKEN" | docker login \
+                            -u "$DOCKERHUB_USER" \
+                            --password-stdin
+
+                        docker tag ${IMAGE_NAME}:${BUILD_NUMBER} \
+                            ${DOCKERHUB_REPO}:${BUILD_NUMBER}
+
+                        docker tag ${IMAGE_NAME}:latest \
+                            ${DOCKERHUB_REPO}:latest
+
+                        docker push ${DOCKERHUB_REPO}:${BUILD_NUMBER}
+
+                        docker push ${DOCKERHUB_REPO}:latest
+
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 
     post {
@@ -73,7 +107,7 @@ pipeline {
         }
 
         success {
-            echo 'SUCCESS: GitHub checkout, Python tests and Docker image build completed!'
+            echo 'SUCCESS: GitHub checkout, Python tests, Docker build and Docker Hub push completed!'
         }
 
         failure {
