@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -34,9 +33,14 @@ pipeline {
                     )
                 ]) {
                     sh '''
+                        set -eu
+
+                        mkdir -p "$HOME/.ssh"
+                        chmod 700 "$HOME/.ssh"
+
                         ssh -i "$SSH_KEY" \
                             -o BatchMode=yes \
-                            -o StrictHostKeyChecking=yes \
+                            -o StrictHostKeyChecking=accept-new \
                             "$SSH_USER@$AWS_HOST" \
                             "whoami && docker --version && docker ps"
                     '''
@@ -84,6 +88,8 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh '''
+                    set -eu
+
                     docker build \
                         -t ${IMAGE_NAME}:${BUILD_NUMBER} \
                         -t ${IMAGE_NAME}:latest .
@@ -138,9 +144,12 @@ pipeline {
                     sh '''
                         set -eu
 
+                        mkdir -p "$HOME/.ssh"
+                        chmod 700 "$HOME/.ssh"
+
                         ssh -i "$SSH_KEY" \
                             -o BatchMode=yes \
-                            -o StrictHostKeyChecking=yes \
+                            -o StrictHostKeyChecking=accept-new \
                             "$SSH_USER@$AWS_HOST" \
                             "set -eu;
                              docker pull ${DOCKERHUB_REPO}:${BUILD_NUMBER};
