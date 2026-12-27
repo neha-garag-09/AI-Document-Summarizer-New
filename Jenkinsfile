@@ -70,8 +70,8 @@ pipeline {
                         python -m pip install --upgrade pip
 
                     docker exec -w /workspace "$TEST_CONTAINER" \
-                        pip install --no-cache-dir torch \
-                        --index-url https://download.pytorch.org/whl/cpu
+    pip install --no-cache-dir torch==2.5.1 \
+    --index-url https://download.pytorch.org/whl/cpu
 
                     docker exec -w /workspace "$TEST_CONTAINER" \
                         pip install --no-cache-dir -r requirements.txt

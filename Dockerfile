@@ -10,9 +10,11 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir --upgrade pip
 
-RUN pip install --no-cache-dir torch \
+# Install compatible CPU-only PyTorch
+RUN pip install --no-cache-dir torch==2.5.1 \
     --index-url https://download.pytorch.org/whl/cpu
 
+# Install remaining dependencies
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
