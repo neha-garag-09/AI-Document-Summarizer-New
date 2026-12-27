@@ -9,7 +9,7 @@ pipeline {
     environment {
         IMAGE_NAME = "ai-document-summarizer"
         DOCKERHUB_REPO = "nehadocker67/ai-document-summarizer"
-        AWS_HOST = "13.232.254.242"
+        AWS_HOST = "35.154.161.234"
     }
 
     stages {
